@@ -1,4 +1,4 @@
-# IELTS Autonomous Tutor V2
+# IELTS Autonomous Tutor V3
 Local-first IELTS practice CLI by Collective Human. Python 3.10+; core has no third-party dependencies.
 
 ## Setup
@@ -21,3 +21,6 @@ Run python whiteboard.py (Tkinter required; on some Linux systems install python
 ## Tests
 python -m unittest discover -s tests -v
 CI checks Python on Windows, macOS and Linux. Real model and GUI tests require a local installation.
+
+## Offline adaptive training
+Run `python trainer.py --mode all` without any AI server. Includes 12 original starter drills across grammar, vocabulary and reading. Incorrect answers receive priority in subsequent sessions. Progress is stored in ~/.ielts-tutor/training.sqlite. This is learner practice, not model fine-tuning. Seven skill-specific protocols guide AI lessons.
