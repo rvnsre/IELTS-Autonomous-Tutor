@@ -1,5 +1,6 @@
 import os, json, urllib.request, urllib.error, argparse, sqlite3, time, re
 from pathlib import Path
+from curriculum import instruction
 from urllib.parse import urlsplit
 
 MODES = ("reading","writing","listening","speaking","grammar","vocabulary","mock")
@@ -41,7 +42,7 @@ def ask(messages):
 
 def prompt(mode,level="B1",exam="academic"):
     if mode not in MODES: raise ValueError("Unknown mode")
-    return {"role":"system","content":f"You are an IELTS {exam} tutor. Learner level {level}. Mode: {mode}. Teach British English, explain errors in Azerbaijani. One original exercise at a time; wait for answer, then explain corrections. In mock mode withhold answers until submission. Writing feedback: task response, coherence, vocabulary, grammar. Never claim official band scores or assess pronunciation from text."}
+    return {"role":"system","content":f"You are an IELTS {exam} tutor. Learner level {level}. Mode: {mode}. Skill protocol: {instruction(mode)} Teach British English, explain errors in Azerbaijani. One original exercise at a time; wait for answer, then explain corrections. In mock mode withhold answers until submission. Writing feedback: task response, coherence, vocabulary, grammar. Never claim official band scores or assess pronunciation from text."}
 
 def clean(text):
     return re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]","",text)
@@ -66,7 +67,7 @@ def main():
         if db: db.close()
         db=None
         print("Progress storage unavailable; continuing without it.")
-    print("IELTS Tutor V2 | /help /mode /reset /stats /quit")
+    print("IELTS Tutor V3 | /help /mode /reset /stats /quit")
     try:
         while True:
             user=input(f"{mode}> ").strip()
