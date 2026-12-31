@@ -24,3 +24,8 @@ CI checks Python on Windows, macOS and Linux. Real model and GUI tests require a
 
 ## Offline adaptive training
 Run `python trainer.py --mode all` without any AI server. Includes 12 original starter drills across grammar, vocabulary and reading. Incorrect answers receive priority in subsequent sessions. Progress is stored in ~/.ielts-tutor/training.sqlite. This is learner practice, not model fine-tuning. Seven skill-specific protocols guide AI lessons.
+
+## One-command setup (after downloading or cloning the repository)
+Windows PowerShell: `powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1`
+Linux and macOS: `sh install.sh`
+Installers check Python and run regression tests before launching. If Ollama is unavailable, offline training starts instead. Ollama must be installed and running separately for AI mode. Windows automatic Python installation requires winget; macOS automatic installation requires Homebrew.
