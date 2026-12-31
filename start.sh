@@ -1,3 +1,3 @@
 #!/usr/bin/env sh
 cd "$(dirname "$0")" || exit 1
-python3 tutor.py
+exec python3 tutor.py "$@"
